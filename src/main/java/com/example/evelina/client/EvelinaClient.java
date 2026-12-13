@@ -8,20 +8,13 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = EvelinaMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public class EvelinaClient {
+public final class EvelinaClient {
+    private EvelinaClient() {}
+
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(EvelinaMod.EVELINA.get(), EvelinaZombieRenderer::new);
-    }
-
-    public static class EvelinaZombieRenderer extends ZombieRenderer {
-        public EvelinaZombieRenderer(net.minecraft.client.renderer.entity.EntityRendererProvider.Context context) {
-            super(context);
-        }
-
-        @Override
-        public net.minecraft.resources.ResourceLocation getTextureLocation(net.minecraft.world.entity.monster.Zombie entity) {
-            return new net.minecraft.resources.ResourceLocation(EvelinaMod.MODID, "textures/entity/evelina.png");
-        }
+        // Use the complete vanilla zombie model and skin as a reliable fallback.
+        // Replace the renderer's texture only after a finished Evelina skin is added.
+        event.registerEntityRenderer(EvelinaMod.EVELINA.get(), ZombieRenderer::new);
     }
 }
