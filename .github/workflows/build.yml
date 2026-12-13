@@ -25,6 +25,15 @@ jobs:
         with:
           gradle-version: '8.8'
 
+      - name: Add temporary texture if none was supplied
+        shell: bash
+        run: |
+          texture="src/main/resources/assets/evelina/textures/entity/evelina.png"
+          if [ ! -f "$texture" ]; then
+            mkdir -p "$(dirname "$texture")"
+            echo 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABdElEQVR4nO2YoXLCQBCGL526MNNpX6GxKEQ1NRV5g9ZWYTA1vAMGU4UtbxCBaU0NAlWbGh6ATmeIpoYwkCnJLXeTP7D/p4C729v58++GO2MIIUQxQdngcvS+9rHJTf++dB8kF+gE0KgX4BKdwGpTZmHcFq3Lki9jjDEtx/KqXYD1PN3rK9nnwmu8oBOJBDlYAr4aYB7LZzyfsAfYTryOr8TBf5Jf8Zq6gTfBnLyp1Q1LQDL56eFl+/ltOhSP2xA+3pWOZ5PZUXEPod4B6gUQlUCVrY+1PZLGvAVyfNd4FU4CfPTGe9+7r89OySBgD3BZfIpPvAgdYDsxiDric3dTT4C7wO/qVo4iuV6IqC8B9QIQ7cCbYFa41JQSCi9BizTuLOBCehtvxYy+Eyth1DfBs3DA7pMv/lblBPUOUC/AWZSAbcP7D/UOoADoBNBQAHQCaCgAOgE06gWA/xHq9wbQ/dU7gAKgE0CjXgBCCCGEEEIIIRr5A2yYUT3IacgaAAAAAElFTkSuQmCC' | base64 -d > "$texture"
+          fi
+
       - name: Build mod
         run: gradle --no-daemon build
 
