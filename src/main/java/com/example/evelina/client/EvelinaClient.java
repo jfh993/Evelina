@@ -1,7 +1,12 @@
 package com.example.evelina.client;
 
 import com.example.evelina.EvelinaMod;
-import net.minecraft.client.renderer.entity.ZombieRenderer;
+import com.example.evelina.entity.EvelinaEntity;
+import net.minecraft.client.model.ZombieModel;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -13,8 +18,21 @@ public final class EvelinaClient {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        // Use the complete vanilla zombie model and skin as a reliable fallback.
-        // Replace the renderer's texture only after a finished Evelina skin is added.
-        event.registerEntityRenderer(EvelinaMod.EVELINA.get(), ZombieRenderer::new);
+        event.registerEntityRenderer(EvelinaMod.EVELINA.get(), EvelinaRenderer::new);
+    }
+
+    private static final class EvelinaRenderer
+            extends HumanoidMobRenderer<EvelinaEntity, ZombieModel<EvelinaEntity>> {
+        private static final ResourceLocation TEXTURE =
+                new ResourceLocation("minecraft", "textures/entity/zombie/zombie.png");
+
+        private EvelinaRenderer(EntityRendererProvider.Context context) {
+            super(context, new ZombieModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.5F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(EvelinaEntity entity) {
+            return TEXTURE;
+        }
     }
 }
