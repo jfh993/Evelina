@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="evelina"
+version="1.0.0"
+displayName="Evelina: Cute but Dangerous"
+description='''Feed Evelina regularly. If she gets too hungry, she will hunt you!'''
+[[dependencies.evelina]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.evelina]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
